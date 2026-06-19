@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA Esthetics & Lash Bar - Digital Display Menu</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'georgia', 'serif'],
+            sans: ['Montserrat', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              50: '#FDFBF7',
+              100: '#FAF4E8',
+              200: '#F0E2CA',
+              300: '#E1C79D',
+              400: '#D0A96F',
+              500: '#C5A880', // Signature gold-bronze
+              600: '#9B7E55',
+              700: '#755D3D',
+              800: '#503F29',
+              900: '#2D2316',
+            },
+            luxuryCharcoal: '#151515',
+            luxuryBlack: '#0F0F0F',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Premium animations and scrolling tweaks */
+    .fade-in-slide {
+      animation: fadeInSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Smooth transition for theme switching */
+    .theme-transition {
+      transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+    }
+    /* Hide scrollbars but keep functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="h-full font-sans antialiased theme-transition bg-luxuryBlack text-neutral-200" id="body-container">
+
+  <!-- ================= CONTAINER ================= -->
+  <div class="flex flex-col h-screen overflow-hidden">
+    
+    <!-- ================= PREMIUM HEADER ================= -->
+    <header class="border-b border-neutral-800/60 px-6 py-4 flex items-center justify-between shrink-0 theme-transition" id="main-header">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full border border-gold-500/80 flex items-center justify-center bg-gold-500/10">
+          <span class="font-serif text-lg text-gold-400 font-bold tracking-widest">A</span>
+        </div>
+        <div>
+          <h1 class="font-serif text-xl md:text-2xl tracking-widest text-white uppercase font-semibold" id="header-title">AURA</h1>
+          <p class="text-[10px] uppercase tracking-[0.25em] text-gold-400 font-medium">Esthetics & Lash Bar</p>
+        </div>
+      </div>
+
+      <!-- Quick Controls / Navigation for Staff/Kiosk -->
+      <div class="flex items-center gap-4">
+        <!-- Display Mode Switcher -->
+        <div class="flex bg-neutral-900/80 p-1 rounded-full border border-neutral-800" id="mode-selector">
+          <button onclick="setMode('kiosk')" id="btn-kiosk" class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-white bg-gold-600">
+            <i data-lucide="tablet-touch"></i> Kiosk View
+          </button>
+          <button onclick="setMode('signage')" id="btn-signage" class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-neutral-400 hover:text-white">
+            <i data-lucide="monitor-play"></i> Window Signage
+          </button>
+        </div>
+
+        <!-- Custom Theme Switcher -->
+        <button onclick="toggleTheme()" class="p-2.5 rounded-full border border-neutral-800 bg-neutral-900/60 text-gold-400 hover:bg-neutral-800 transition" title="Toggle Aesthetic">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================= MAIN LAYOUT AREA ================= -->
+    <main class="flex-1 flex overflow-hidden relative">
+      
+      <!-- ============================================== -->
+      <!-- LAYOUT 1: INTERACTIVE KIOSK (DEFAULT)          -->
+      <!-- ============================================== -->
+      <div id="kiosk-container" class="flex flex-1 overflow-hidden">
+        
+        <!-- Sidebar Navigation (Categories) -->
+        <aside class="w-64 border-r border-neutral-800/60 bg-luxuryCharcoal/40 p-6 flex flex-col justify-between shrink-0 theme-transition" id="kiosk-sidebar">
+          <div class="space-y-6">
+            <p class="text-[10px] uppercase font-bold tracking-[0.2em] text-neutral-500">Categories</p>
+            <nav class="space-y-2">
+              <button onclick="switchCategory('facials')" id="cat-facials" class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-left text-sm font-medium transition-all bg-gold-600/10 text-gold-400 border border-gold-500/20">
+                <span class="flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> Facials</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-70"></i>
+              </button>
+              <button onclick="switchCategory('brows')" id="cat-brows" class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-left text-sm font-medium transition-all text-neutral-400 hover:bg-neutral-900/50 hover:text-neutral-200">
+                <span class="flex items-center gap-3"><i data-lucide="scissors" class="w-4 h-4"></i> Brows</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-70"></i>
+              </button>
+              <button onclick="switchCategory('lashes')" id="cat-lashes" class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-left text-sm font-medium transition-all text-neutral-400 hover:bg-neutral-900/50 hover:text-neutral-200">
+                <span class="flex items-center gap-3"><i data-lucide="eye" class="w-4 h-4"></i> Lashes</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-70"></i>
+              </button>
+              <button onclick="switchCategory('waxing')" id="cat-waxing" class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-left text-sm font-medium transition-all text-neutral-400 hover:bg-neutral-900/50 hover:text-neutral-200">
+                <span class="flex items-center gap-3"><i data-lucide="droplet" class="w-4 h-4"></i> Waxing</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-70"></i>
+              </button>
+              <button onclick="switchCategory('policies')" id="cat-policies" class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-left text-sm font-medium transition-all text-neutral-400 hover:bg-neutral-900/50 hover:text-neutral-200">
+                <span class="flex items-center gap-3"><i data-lucide="shield-alert" class="w-4 h-4"></i> Salon Policies</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-70"></i>
+              </button>
+            </nav>
+          </div>
+
+          <!-- Bottom Branding Accent -->
+          <div class="border-t border-neutral-800 pt-6">
+            <div class="p-4 bg-gradient-to-br from-neutral-900 to-neutral-950 rounded-xl border border-neutral-800 text-center relative overflow-hidden group">
+              <p class="text-xs font-semibold text-gold-400 uppercase tracking-widest mb-1">Book Today</p>
+              <p class="text-[10px] text-neutral-400 mb-3">Scan below or tap button</p>
+              
+              <!-- Simulating QR Code -->
+              <div class="w-24 h-24 bg-white p-2 mx-auto rounded-lg mb-3 shadow-lg flex items-center justify-center">
+                <!-- SVG Vector QR Code Placeholder -->
+                <svg viewBox="0 0 100 100" class="w-full h-full text-neutral-900 fill-current">
+                  <path d="M0 0h30v30H0zm10 10h10v10H10zm60-10h30v30H70zm10 10h10v10H80zM0 70h30v30H0zm10 10h10v10H10zm40-40h10v10H50zm10 10h10v10H60zm10 10h10v10H70zm-20 20h10v10H50zm10-30h10v10H60zm30 10h10v10H90zm-10 10h10v10H80zm0-20h10v10H80zm10 30h10v10H90zm-40 0h10v10H50zm30 0h10v10H80z"/>
+                </svg>
+              </div>
+              <p class="text-[11px] font-bold text-white tracking-wide">auraesthetics.com</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Kiosk Main Content Feed (Scrollable List of Selected Category) -->
+        <section class="flex-1 overflow-y-auto px-8 py-8 no-scrollbar" id="kiosk-content">
+          <!-- Category Header dynamic -->
+          <div class="mb-8 border-b border-neutral-800/40 pb-6">
+            <h2 class="font-serif text-3xl tracking-wide text-white mb-2" id="kiosk-cat-title">Clinical & Holistic Facials</h2>
+            <p class="text-sm text-neutral-400 italic" id="kiosk-cat-subtitle">Includes complimentary skin analysis, extractions, and massage.</p>
+          </div>
+
+          <!-- Dynamic Cards Container -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="kiosk-grid">
+            <!-- Dynamic Injection of Cards -->
+          </div>
+        </section>
+
+        <!-- Package Estimator Sidebar -->
+        <aside class="w-80 border-l border-neutral-800/60 bg-neutral-950 p-6 flex flex-col shrink-0 theme-transition" id="kiosk-package-panel">
+          <div class="flex items-center justify-between mb-4 pb-4 border-b border-neutral-800">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-gold-400"></i>
+              <h3 class="font-bold text-sm uppercase tracking-wider text-white">Your Selections</h3>
+            </div>
+            <button onclick="clearPackage()" class="text-xs text-neutral-500 hover:text-gold-400 font-semibold transition">Clear All</button>
+          </div>
+
+          <!-- Selected Services List -->
+          <div class="flex-1 overflow-y-auto space-y-3 no-scrollbar" id="selected-list">
+            <!-- Dynamically populated or empty state -->
+            <div class="text-center py-12 text-neutral-500" id="empty-selection-state">
+              <i data-lucide="sparkles" class="w-8 h-8 mx-auto mb-2 text-neutral-600"></i>
+              <p class="text-xs">Select services to estimate your custom beauty experience.</p>
+            </div>
+          </div>
+
+          <!-- Totals -->
+          <div class="border-t border-neutral-800 pt-4 mt-4 space-y-3">
+            <div class="flex justify-between text-xs text-neutral-400">
+              <span>Total Est. Duration:</span>
+              <span id="est-duration" class="font-semibold text-white">0 Mins</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-neutral-400">Estimated Total:</span>
+              <span id="est-total" class="font-serif text-2xl font-bold text-gold-400">$0</span>
+            </div>
+            <button onclick="openBookingModal()" class="w-full bg-gold-600 hover:bg-gold-500 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-all shadow-lg flex items-center justify-center gap-2 mt-2">
+              <i data-lucide="calendar"></i> Book Selected Custom Package
+            </button>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- ============================================== -->
+      <!-- LAYOUT 2: WINDOW DIGITAL SIGNAGE MODE          -->
+      <!-- ============================================== -->
+      <div id="signage-container" class="hidden absolute inset-0 z-50 bg-luxuryBlack flex flex-col justify-between theme-transition">
+        
+        <!-- Top bar of Signage -->
+        <div class="px-12 py-8 flex justify-between items-center bg-gradient-to-b from-neutral-950 to-transparent">
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] text-gold-400 font-bold mb-1">AURA Esthetics & Lash Bar</p>
+            <h2 class="font-serif text-4xl text-white tracking-widest uppercase">Service Menu</h2>
+          </div>
+          <!-- Scanning target banner on top-right -->
+          <div class="flex items-center gap-4 bg-neutral-900/40 p-4 rounded-2xl border border-neutral-800">
+            <div class="w-16 h-16 bg-white p-1 rounded-lg">
+              <svg viewBox="0 0 100 100" class="w-full h-full text-neutral-900 fill-current">
+                <path d="M0 0h30v30H0zm10 10h10v10H10zm60-10h30v30H70zm10 10h10v10H80zM0 70h30v30H0zm10 10h10v10H10zm40-40h10v10H50zm10 10h10v10H60zm10 10h10v10H70zm-20 20h10v10H50zm10-30h10v10H60zm30 10h10v10H90zm-10 10h10v10H80zm0-20h10v10H80zm10 30h10v10H90zm-40 0h10v10H50zm30 0h10v10H80z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white uppercase tracking-wider">Book Now</p>
+              <p class="text-[10px] text-neutral-400">Scan to view available times</p>
+              <p class="text-[11px] font-semibold text-gold-400 mt-0.5">auraesthetics.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Stage: The Slide Section -->
+        <div class="flex-1 flex px-12 items-center justify-center overflow-hidden">
+          <div id="signage-slide-content" class="w-full max-w-6xl">
+            <!-- Dynamic Signage slide gets injected here -->
+          </div>
+        </div>
+
+        <!-- Signage Bottom Action Panel & Progress Indicators -->
+        <div class="px-12 py-8 bg-gradient-to-t from-neutral-950 to-transparent flex items-center justify-between">
+          <div class="flex gap-2" id="signage-dots">
+            <!-- Dots dynamically updated -->
+          </div>
+          <div class="flex items-center gap-6">
+            <p class="text-xs text-neutral-500 uppercase tracking-widest flex items-center gap-2">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Now Displaying
+            </p>
+            <button onclick="setMode('kiosk')" class="text-xs border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 font-semibold px-4 py-2 rounded-lg transition flex items-center gap-2">
+              <i data-lucide="tablet-touch" class="w-3.5 h-3.5"></i> Interactive Mode
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ================= BOOKING SUCCESS MODAL ================= -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-neutral-950 rounded-3xl p-8 max-w-md w-full border border-neutral-800 text-center relative overflow-hidden">
+      <div class="w-16 h-16 bg-gold-500/10 text-gold-400 rounded-full flex items-center justify-center mx-auto mb-6 border border-gold-500/20">
+        <i data-lucide="qr-code" class="w-8 h-8"></i>
+      </div>
+      <h3 class="font-serif text-2xl text-white mb-2">Ready to Glow?</h3>
+      <p class="text-sm text-neutral-400 mb-6">Scan the code below with your phone to complete your booking on our schedule, or present this custom package code to the front desk coordinator.</p>
+      
+      <!-- Larger Premium QR Display -->
+      <div class="w-48 h-48 bg-white p-3 mx-auto rounded-2xl mb-6 shadow-xl flex items-center justify-center">
+        <svg viewBox="0 0 100 100" class="w-full h-full text-neutral-900 fill-current">
+          <path d="M0 0h30v30H0zm10 10h10v10H10zm60-10h30v30H70zm10 10h10v10H80zM0 70h30v30H0zm10 10h10v10H10zm40-40h10v10H50zm10 10h10v10H60zm10 10h10v10H70zm-20 20h10v10H50zm10-30h10v10H60zm30 10h10v10H90zm-10 10h10v10H80zm0-20h10v10H80zm10 30h10v10H90zm-40 0h10v10H50zm30 0h10v10H80z"/>
+        </svg>
+      </div>
+
+      <!-- Detail list summary -->
+      <div class="bg-neutral-900/60 rounded-xl p-4 mb-6 text-left border border-neutral-800">
+        <p class="text-[10px] uppercase font-bold tracking-widest text-neutral-500 mb-2">Package Details</p>
+        <div class="flex justify-between text-sm text-white mb-1 font-medium">
+          <span>Custom Package</span>
+          <span id="modal-total-price" class="text-gold-400">$0</span>
+        </div>
+        <p class="text-xs text-neutral-400" id="modal-items-count">0 items selected</p>
+      </div>
+
+      <button onclick="closeBookingModal()" class="w-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 font-semibold py-3 rounded-xl transition border border-neutral-800">
+        Close / Keep Browsing
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ================= MENU DATABASE ================= -->
+  <script>
+    const MENU_DATA = {
+      facials: {
+        title: "Clinical & Holistic Facials",
+        subtitle: "Double cleanse, customized exfoliation, targeted extractions, premium serums, and massage.",
+        items: [
+          { id: "f1", name: "Aura Signature Custom Facial", duration: "60 Mins", price: 125, desc: "Our fully bespoke facial. Tailored to your unique skin concerns using professional-grade botanicals and clinical actives to balance, hydrate, and brighten.", tag: "Bestseller" },
+          { id: "f2", name: "The Express Glow", duration: "30 Mins", price: 85, desc: "Designed for the busy DFW lifestyle. A quick but highly effective refresh featuring deep cleanse, enzyme exfoliation, and targeted hydration.", tag: "Quick Service" },
+          { id: "f3", name: "Clear Skin Acne Therapy", duration: "75 Mins", price: 155, desc: "Focused on deep-pore cleansing and calming inflamed skin. Includes clinical salicylic exfoliation, high-frequency extractions, and blue LED light therapy.", tag: "Clinical" },
+          { id: "f4", name: "Dermaplane Radiance Facial", duration: "60 Mins", price: 145, desc: "Gently removes dead skin cells and fine vellus hair ('peach fuzz') for an instantly smoother, brighter complexion and seamless makeup application.", tag: "Highly Recommended" },
+          { id: "f5", name: "Age-Defying Lift & Sculpt", duration: "75 Mins", price: 165, desc: "Targets fine lines, elasticity loss, and dullness. Features a mild glycolic peel, facial contouring massage, and custom firming peptides.", tag: "Premium" },
+          { id: "f6", name: "Hydro-Dermabrasion Infusion", duration: "60 Mins", price: 195, desc: "Non-invasive skin resurfacing. Simultaneously cleanses, exfoliates, extracts, and infuses customized hyaluronic and antioxidant serums.", tag: "Signature" }
+        ],
+        addons: [
+          { name: "Dermaplane Upgrade", price: 55 },
+          { name: "Targeted Chemical Peel", price: 45 },
+          { name: "Celluma LED Light Therapy", price: 35 },
+          { name: "Hydrogel Hydrojelly Mask", price: 25 },
+          { name: "Eye & Lip Hydration Duo", price: 20 }
+        ]
+      },
+      brows: {
+        title: "Professional Brow Styling",
+        subtitle: "Precision mapping, high-quality hybrid stains, and perming solutions.",
+        items: [
+          { id: "b1", name: "Precision Brow Shaping", duration: "30 Mins", price: 30, desc: "Custom mapping, professional wax, tweeze, and soothing post-wax finish.", tag: "Essential" },
+          { id: "b2", name: "Brow Tint", duration: "20 Mins", price: 25, desc: "Semi-permanent dye that deepens light brow hairs and fills in sparse areas. Lasts up to 4 weeks.", tag: "Quick Refresh" },
+          { id: "b3", name: "Hybrid Brow Stain", duration: "45 Mins", price: 55, desc: "The ultimate long-wearing color. Stains skin up to 10 days and hair up to 6 weeks. Includes custom shaping.", tag: "Bold Look" },
+          { id: "b4", name: "Brow Lamination", duration: "45 Mins", price: 85, desc: "A semi-permanent perming technique that relaxes and sets brow hairs in an upward, fluffy, groomed direction.", tag: "Trending" },
+          { id: "b5", name: "The Signature Brow Trio", duration: "60 Mins", price: 135, desc: "Our ultimate brow transformation: Custom Brow Lamination, Hybrid Tint, and Precision Shaping/Wax.", tag: "Best Value" }
+        ]
+      },
+      lashes: {
+        title: "Premium Eyelash Enhancements",
+        subtitle: "Safe, damage-free treatments. We specialize in both natural lash health and gorgeous extensions.",
+        items: [
+          { id: "l1", name: "Keratin Lash Lift", duration: "45 Mins", price: 85, desc: "Elegant curvature for your natural lashes. Lifts and curls from the root using a gentle, nourishing formula.", tag: "Low Maintenance" },
+          { id: "l2", name: "Deep Lash Tint", duration: "20 Mins", price: 30, desc: "Rich black dye formulated specifically for the sensitive eye area. Creates a daily mascara-free look.", tag: "Quick Refresh" },
+          { id: "l3", name: "Lash Lift & Tint Duo", duration: "60 Mins", price: 105, desc: "Combine both services to instantly open up the eyes and add dramatic length, lift, and dark definition.", tag: "Fan Favorite" },
+          { id: "l4", name: "Classic Lash Extensions", duration: "120 Mins", price: 140, desc: "A single synthetic lash is applied to each natural lash. Ideal for an elegant, everyday look.", tag: "Natural", fillPrice: 70 },
+          { id: "l5", name: "Hybrid Lash Extensions", duration: "135 Mins", price: 165, desc: "A beautiful, textured mix of Classic and Volume lashes. Offers fluffy density without looking too heavy.", tag: "Glamorous", fillPrice: 85 },
+          { id: "l6", name: "Volume Lash Extensions", duration: "150 Mins", price: 195, desc: "Lightweight lash fans applied to each natural lash for high-density, ultimate volume, and depth.", tag: "Ultimate Drama", fillPrice: 100 }
+        ]
+      },
+      waxing: {
+        title: "Gentle Professional Waxing",
+        subtitle: "Using low-temperature hard wax for delicate skin and swift soft wax for speed and efficiency.",
+        items: [
+          { id: "w1", name: "Full Face Facial Wax", duration: "45 Mins", price: 75, desc: "Includes professional eyebrow mapping/clean-up, lip, chin, and cheeks.", tag: "Smooth Finish" },
+          { id: "w2", name: "Brazilian Wax", duration: "30 Mins", price: 85, desc: "Full front, back, and everything in between. Extremely hygienic, low-temperature wax.", tag: "Bestseller" },
+          { id: "w3", name: "Extended Bikini Wax", duration: "25 Mins", price: 55, desc: "Goes deeper than basic bikini wax - tight on the sides and the top.", tag: "Classic" },
+          { id: "w4", name: "Basic Bikini Wax", duration: "20 Mins", price: 45, desc: "Clean up right outside of the typical panty line for comfortable beach/pool prep.", tag: "Essential" },
+          { id: "w5", name: "Full Legs Smooth Wax", duration: "45 Mins", price: 90, desc: "Comprehensive waxing from upper thigh to toes for long-lasting, stubble-free legs.", tag: "Body Care" },
+          { id: "w6", name: "Underarms Wax", duration: "15 Mins", price: 30, desc: "Quick and efficient underarm wax for sensitive skin.", tag: "Express" }
+        ],
+        extraFaceWax: [
+          { name: "Eyebrow Clean-Up", price: 25 },
+          { name: "Lip or Chin", price: 15 },
+          { name: "Cheeks or Sideburns", price: 18 }
+        ],
+        extraBodyWax: [
+          { name: "Half Arms / Full Arms", price: "40 / 60" },
+          { name: "Half Legs", price: 55 }
+        ]
+      },
+      policies: {
+        title: "Salon Policies & Guidelines",
+        subtitle: "Thank you for respecting our time as we respect yours.",
+        items: [
+          { id: "p1", name: "24-Hour Cancellation & Rescheduling", duration: "Policy", price: null, desc: "We require a minimum of 24 hours' notice to cancel or reschedule. Cancellations made with less than 24 hours' notice will be charged 50% of the scheduled service fee.", tag: "Mandatory" },
+          { id: "p2", name: "No-Show Protection", duration: "Policy", price: null, desc: "No-shows without any notice will be charged 100% of the scheduled service fee. Future bookings will require full non-refundable pre-payment.", tag: "Mandatory" },
+          { id: "p3", name: "Late Arrivals Grace Period", duration: "15-Min", price: null, desc: "If you are more than 15 minutes late, your appointment may need to be shortened or rescheduled to keep subsequent clients on track, and the standard fee applies.", tag: "Grace Period" },
+          { id: "p4", name: "Card on File Requirement", duration: "Security", price: null, desc: "A valid credit card must be securely kept on file through our system to secure and guarantee all bookings.", tag: "Secure" }
+        ]
+      }
+    };
+
+    // State Variables
+    let currentMode = 'kiosk'; // 'kiosk' or 'signage'
+    let currentTheme = 'dark'; // 'dark' or 'light'
+    let currentCategory = 'facials';
+    let selectedPackage = []; // array of items currently selected
+
+    // Elements
+    const bodyContainer = document.getElementById('body-container');
+    const mainHeader = document.getElementById('main-header');
+    const headerTitle = document.getElementById('header-title');
+    const kioskSidebar = document.getElementById('kiosk-sidebar');
+    const modeSelector = document.getElementById('mode-selector');
+    const selectedListContainer = document.getElementById('selected-list');
+    const emptyState = document.getElementById('empty-selection-state');
+    const estDurationEl = document.getElementById('est-duration');
+    const estTotalEl = document.getElementById('est-total');
+    
+    // Theme configurations
+    const themes = {
+      dark: {
+        bg: 'bg-luxuryBlack',
+        headerBg: 'bg-luxuryBlack/90 border-neutral-800/60',
+        sidebarBg: 'bg-luxuryCharcoal/40 border-neutral-800/60',
+        textMain: 'text-neutral-100',
+        textMuted: 'text-neutral-400',
+        cardBg: 'bg-luxuryCharcoal/60 border-neutral-800/70',
+        panelBg: 'bg-neutral-950 border-neutral-800/60',
+        badgeBg: 'bg-gold-500/10 text-gold-400 border-gold-500/20'
+      },
+      light: {
+        bg: 'bg-[#FCFAF6]', // Soft Alabaster
+        headerBg: 'bg-white border-neutral-200/80',
+        sidebarBg: 'bg-[#F4EFE6]/60 border-neutral-200/80',
+        textMain: 'text-neutral-800',
+        textMuted: 'text-neutral-500',
+        cardBg: 'bg-white border-neutral-200/80 shadow-sm',
+        panelBg: 'bg-[#F9F7F1] border-neutral-200/80',
+        badgeBg: 'bg-gold-600/10 text-gold-700 border-gold-600/20'
+      }
+    };
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      switchCategory('facials');
+      initSignageRotator();
+    });
+
+    // Toggle Themes (Light <-> Dark Luxury)
+    function toggleTheme() {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      const theme = themes[currentTheme];
+
+      // Reset main background
+      bodyContainer.className = `h-full font-sans antialiased theme-transition ${theme.bg} ${currentTheme === 'dark' ? 'text-neutral-200' : 'text-neutral-800'}`;
+      
+      // Update header
+      mainHeader.className = `border-b ${theme.headerBg} px-6 py-4 flex items-center justify-between shrink-0 theme-transition`;
+      headerTitle.className = `font-serif text-xl md:text-2xl tracking-widest uppercase font-semibold ${currentTheme === 'dark' ? 'text-white' : 'text-neutral-900'}`;
+
+      // Update sidebar
+      kioskSidebar.className = `w-64 border-r ${theme.sidebarBg} p-6 flex flex-col justify-between shrink-0 theme-transition`;
+
+      // Update package panel
+      const packagePanel = document.getElementById('kiosk-package-panel');
+      packagePanel.className = `w-80 border-l ${theme.panelBg} p-6 flex flex-col shrink-0 theme-transition`;
+
+      // Update Signage Container Theme too
+      const signageContainer = document.getElementById('signage-container');
+      signageContainer.className = `${currentTheme === 'dark' ? 'bg-luxuryBlack text-neutral-100' : 'bg-[#FCFAF6] text-neutral-800'} hidden absolute inset-0 z-50 flex flex-col justify-between theme-transition`;
+
+      // Rerender active category to paint card backgrounds correctly
+      switchCategory(currentCategory);
+    }
+
+    // Switch Kiosk Categories
+    function switchCategory(catKey) {
+      currentCategory = catKey;
+      
+      // Highlight Nav Buttons
+      const keys = ['facials', 'brows', 'lashes', 'waxing', 'policies'];
+      keys.forEach(k => {
+        const btn = document.getElementById(`cat-${k}`);
+        if (!btn) return;
+        if (k === catKey) {
+          btn.className = "w-full flex items-center justify-between px-4 py-3 rounded-lg text-left text-sm font-medium transition-all bg-gold-600/15 text-gold-500 border border-gold-500/30";
+        } else {
+          const defaultText = currentTheme === 'dark' ? 'text-neutral-400 hover:bg-neutral-900/50 hover:text-neutral-200' : 'text-neutral-600 hover:bg-[#F0EBDE] hover:text-neutral-800';
+          btn.className = `w-full flex items-center justify-between px-4 py-3 rounded-lg text-left text-sm font-medium transition-all ${defaultText}`;
+        }
+      });
+
+      // Update Page Headers
+      const data = MENU_DATA[catKey];
+      document.getElementById('kiosk-cat-title').innerText = data.title;
+      document.getElementById('kiosk-cat-subtitle').innerText = data.subtitle;
+
+      // Adjust dynamic headers styling for light mode
+      if (currentTheme === 'light') {
+        document.getElementById('kiosk-cat-title').className = "font-serif text-3xl tracking-wide text-neutral-800 mb-2";
+      } else {
+        document.getElementById('kiosk-cat-title').className = "font-serif text-3xl tracking-wide text-white mb-2";
+      }
+
+      // Render Cards
+      const grid = document.getElementById('kiosk-grid');
+      grid.innerHTML = '';
+
+      data.items.forEach(item => {
+        const card = createKioskCard(item, catKey);
+        grid.appendChild(card);
+      });
+
+      // Add category addons or extra information if applicable
+      if (catKey === 'facials' && data.addons) {
+        addExtraHeader(grid, "Highly Recommended Facial Add-Ons");
+        data.addons.forEach(addon => {
+          const addonCard = createExtraItemCard(addon);
+          grid.appendChild(addonCard);
+        });
+      } else if (catKey === 'waxing') {
+        if (data.extraFaceWax) {
+          addExtraHeader(grid, "Additional Facial Waxing");
+          data.extraFaceWax.forEach(extra => {
+            grid.appendChild(createExtraItemCard(extra));
+          });
+        }
+        if (data.extraBodyWax) {
+          addExtraHeader(grid, "Additional Body Waxing");
+          data.extraBodyWax.forEach(extra => {
+            grid.appendChild(createExtraItemCard(extra, true));
+          });
+        }
+      }
+
+      lucide.createIcons();
+    }
+
+    // Helper: Add separation headers inside the grid
+    function addExtraHeader(gridElement, title) {
+      const headerDiv = document.createElement('div');
+      headerDiv.className = "col-span-1 lg:col-span-2 pt-6 border-t border-neutral-800/20 mt-4";
+      headerDiv.innerHTML = `
+        <h4 class="font-serif text-lg tracking-wider text-gold-500 font-semibold mb-2">${title}</h4>
+        <p class="text-[11px] uppercase tracking-widest text-neutral-500">Perfect upgrades to enhance your visit</p>
+      `;
+      gridElement.appendChild(headerDiv);
+    }
+
+    // Builder: Create Main Item Cards
+    function createKioskCard(item, catKey) {
+      const card = document.createElement('div');
+      const isPolicy = catKey === 'policies';
+      const cardStyle = currentTheme === 'dark' 
+        ? 'bg-luxuryCharcoal/60 border-neutral-800/80 hover:border-gold-500/40' 
+        : 'bg-white border-neutral-200/80 hover:border-gold-500/50 shadow-sm';
+      
+      const badgeStyle = currentTheme === 'dark'
+        ? 'bg-gold-500/10 text-gold-400 border-gold-500/20'
+        : 'bg-gold-600/10 text-gold-700 border-gold-600/20';
+
+      const titleStyle = currentTheme === 'dark' ? 'text-white' : 'text-neutral-800';
+      const descStyle = currentTheme === 'dark' ? 'text-neutral-400' : 'text-neutral-600';
+
+      card.className = `p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between fade-in-slide ${cardStyle}`;
+      
+      // Determine booking actions
+      const isSelected = selectedPackage.some(p => p.name === item.name);
+      let actionBtn = '';
+      if (!isPolicy) {
+        actionBtn = isSelected 
+          ? `<button onclick="toggleService('${item.name}', ${item.price || 0}, '${item.duration}')" class="w-full mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-md">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Selected
+             </button>`
+          : `<button onclick="toggleService('${item.name}', ${item.price || 0}, '${item.duration}')" class="w-full mt-4 border border-gold-500/30 hover:border-gold-500 bg-gold-500/5 hover:bg-gold-500/10 text-gold-500 font-semibold py-2 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add to Package
+             </button>`;
+      }
+
+      card.innerHTML = `
+        <div>
+          <div class="flex justify-between items-start gap-4 mb-3">
+            <span class="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full border ${badgeStyle}">${item.tag}</span>
+            ${item.price ? `<span class="font-serif text-xl font-bold text-gold-500">$${item.price}</span>` : ''}
+          </div>
+          <h3 class="font-serif text-lg font-bold ${titleStyle} mb-1">${item.name}</h3>
+          <div class="flex items-center gap-1 text-xs text-gold-500/80 mb-3">
+            <i data-lucide="clock" class="w-3 h-3"></i>
+            <span>${item.duration}</span>
+            ${item.fillPrice ? `<span class="text-neutral-500 ml-1">(Fill: $${item.fillPrice})</span>` : ''}
+          </div>
+          <p class="text-xs leading-relaxed ${descStyle}">${item.desc}</p>
+        </div>
+        ${actionBtn}
+      `;
+      return card;
+    }
+
+    // Builder: Create Add-on/Extra Cards
+    function createExtraItemCard(addon, hasMultiPrice = false) {
+      const card = document.createElement('div');
+      const cardStyle = currentTheme === 'dark' 
+        ? 'bg-neutral-900/40 border-neutral-800/40 hover:border-gold-500/30' 
+        : 'bg-neutral-100/50 border-neutral-200/80 hover:border-gold-500/30';
+      
+      const titleStyle = currentTheme === 'dark' ? 'text-white' : 'text-neutral-800';
+
+      card.className = `p-4 rounded-xl border transition-all duration-300 flex items-center justify-between ${cardStyle}`;
+
+      const priceVal = typeof addon.price === 'number' ? `$${addon.price}` : addon.price;
+      const isSelected = selectedPackage.some(p => p.name === addon.name);
+      
+      let rightColumnAction = '';
+      if (typeof addon.price === 'number') {
+        rightColumnAction = isSelected
+          ? `<button onclick="toggleService('${addon.name}', ${addon.price}, 'Add-on')" class="bg-emerald-600 text-white rounded-full p-1.5 shadow transition">
+              <i data-lucide="check" class="w-4 h-4"></i>
+             </button>`
+          : `<button onclick="toggleService('${addon.name}', ${addon.price}, 'Add-on')" class="border border-gold-500/40 hover:border-gold-500 text-gold-500 rounded-full p-1.5 transition bg-transparent">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+             </button>`;
+      }
+
+      card.innerHTML = `
+        <div class="flex-1 pr-4">
+          <h4 class="text-xs font-semibold ${titleStyle} mb-1">${addon.name}</h4>
+          <span class="font-serif text-sm font-bold text-gold-500">${priceVal}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          ${rightColumnAction}
+        </div>
+      `;
+      return card;
+    }
+
+    // Handle package state (adding/removing services)
+    function toggleService(name, price, duration) {
+      const existsIndex = selectedPackage.findIndex(p => p.name === name);
+      if (existsIndex > -1) {
+        selectedPackage.splice(existsIndex, 1);
+      } else {
+        selectedPackage.push({ name, price, duration });
+      }
+      
+      updatePackageUI();
+      // Redraw active tab lists so the buttons update to show checks
+      switchCategory(currentCategory);
+    }
+
+    function clearPackage() {
+      selectedPackage = [];
+      updatePackageUI();
+      switchCategory(currentCategory);
+    }
+
+    // Refresh right-side billing container
+    function updatePackageUI() {
+      selectedListContainer.innerHTML = '';
+      
+      if (selectedPackage.length === 0) {
+        emptyState.style.display = 'block';
+        estDurationEl.innerText = '0 Mins';
+        estTotalEl.innerText = '$0';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      let grandTotal = 0;
+      let totalMinutes = 0;
+
+      selectedPackage.forEach(item => {
+        grandTotal += item.price;
+        // Parse "60 Mins" -> 60
+        const durationNum = parseInt(item.duration) || 0;
+        totalMinutes += durationNum;
+
+        const itemRow = document.createElement('div');
+        const rowStyle = currentTheme === 'dark' ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200';
+        const textStyle = currentTheme === 'dark' ? 'text-white' : 'text-neutral-800';
+
+        itemRow.className = `p-3.5 rounded-xl border flex justify-between items-center ${rowStyle}`;
+        itemRow.innerHTML = `
+          <div>
+            <h5 class="text-xs font-bold ${textStyle} line-clamp-1">${item.name}</h5>
+            <span class="text-[10px] text-neutral-400 font-semibold">${item.duration}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-bold text-gold-500 font-serif">$${item.price}</span>
+            <button onclick="toggleService('${item.name}', ${item.price}, '${item.duration}')" class="text-neutral-500 hover:text-rose-500 transition">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+        selectedListContainer.appendChild(itemRow);
+      });
+
+      estDurationEl.innerText = `${totalMinutes} Mins`;
+      estTotalEl.innerText = `$${grandTotal}`;
+      
+      lucide.createIcons();
+    }
+
+    // Modal triggers
+    function openBookingModal() {
+      if (selectedPackage.length === 0) {
+        alert("Please select at least one service to book a custom package!");
+        return;
+      }
+      const grandTotal = selectedPackage.reduce((acc, curr) => acc + curr.price, 0);
+      document.getElementById('modal-total-price').innerText = `$${grandTotal}`;
+      document.getElementById('modal-items-count').innerText = `${selectedPackage.length} services selected`;
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+
+
+    // ==============================================
+    // SCREEN ROTATOR ENGINE (For window signage)
+    // ==============================================
+    let rotateInterval = null;
+    let currentSlideIndex = 0;
+    
+    // Custom formatted slides reflecting DFW prices and descriptions
+    const SIGNAGE_SLIDES = [
+      {
+        header: "Facials & Skin Therapy",
+        banner: "AURA Signature Custom Facial",
+        price: "$125",
+        duration: "60 Mins",
+        tagline: "Tailored to your unique skin concerns using professional botanicals and active peptides.",
+        highlights: ["Bespoke Exfoliation", "Gentle Extracions", "Facial Lymphatic Massage"]
+      },
+      {
+        header: "Brow Lamination & Tinting",
+        banner: "The Signature Brow Trio",
+        price: "$135",
+        duration: "60 Mins",
+        tagline: "Our custom Brow Lamination, Hybrid Tint & Precision Shape to frame your eyes beautifully.",
+        highlights: ["Custom Mapping", "Lasts 6 to 8 Weeks", "Premium Keratin Infusion"]
+      },
+      {
+        header: "Eyelash Enhancements",
+        banner: "Lash Lift & Tint Duo",
+        price: "$105",
+        duration: "60 Mins",
+        tagline: "Instantly widen, curl and darken your natural lashes with our premium lash care formula.",
+        highlights: ["Damage-Free Perm", "Rich Dark Tinting", "6-8 Weeks Maintenance-Free"]
+      },
+      {
+        header: "Eyelash Extensions",
+        banner: "Hybrid & Volume Sets",
+        price: "From $165",
+        duration: "135 Mins",
+        tagline: "Bespoke extensions carefully applied lash-by-lash for a gorgeous, lightweight look.",
+        highlights: ["High-Density Sets", "Zero Damage Technique", "Flawless Retention"]
+      },
+      {
+        header: "Gentle Face & Body Waxing",
+        banner: "Smooth Bikini & Brazilian",
+        price: "From $45",
+        duration: "30 Mins",
+        tagline: "Clean, ultra-hygienic low-temp hard wax optimized for high comfort on sensitive areas.",
+        highlights: ["Gentle Hard Wax Only", "Quick & Comfortable", "Weeks of Silk Smooth Skin"]
+      }
+    ];
+
+    function setMode(mode) {
+      currentMode = mode;
+      const kioskContainer = document.getElementById('kiosk-container');
+      const signageContainer = document.getElementById('signage-container');
+      const btnKiosk = document.getElementById('btn-kiosk');
+      const btnSignage = document.getElementById('btn-signage');
+
+      if (mode === 'signage') {
+        kioskContainer.classList.add('hidden');
+        signageContainer.classList.remove('hidden');
+        btnKiosk.className = "px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-neutral-400 hover:text-white";
+        btnSignage.className = "px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-white bg-gold-600";
+        startSignageLoop();
+      } else {
+        kioskContainer.classList.remove('hidden');
+        signageContainer.classList.add('hidden');
+        btnKiosk.className = "px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-white bg-gold-600";
+        btnSignage.className = "px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-neutral-400 hover:text-white";
+        stopSignageLoop();
+      }
+    }
+
+    function initSignageRotator() {
+      // Create dots for signage tracker
+      const dotsContainer = document.getElementById('signage-dots');
+      dotsContainer.innerHTML = '';
+      SIGNAGE_SLIDES.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = `w-2.5 h-2.5 rounded-full transition-all duration-300 bg-neutral-700`;
+        dot.onclick = () => renderSignageSlide(index);
+        dot.id = `signage-dot-${index}`;
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function startSignageLoop() {
+      renderSignageSlide(0);
+      rotateInterval = setInterval(() => {
+        currentSlideIndex = (currentSlideIndex + 1) % SIGNAGE_SLIDES.length;
+        renderSignageSlide(currentSlideIndex);
+      }, 7000); // Transitions slide every 7 seconds
+    }
+
+    function stopSignageLoop() {
+      if (rotateInterval) {
+        clearInterval(rotateInterval);
+      }
+    }
+
+    function renderSignageSlide(index) {
+      currentSlideIndex = index;
+      const slide = SIGNAGE_SLIDES[index];
+      const target = document.getElementById('signage-slide-content');
+      
+      // Update tracker dots
+      SIGNAGE_SLIDES.forEach((_, dIdx) => {
+        const dot = document.getElementById(`signage-dot-${dIdx}`);
+        if (dot) {
+          if (dIdx === index) {
+            dot.className = "w-8 h-2.5 rounded-full transition-all duration-300 bg-gold-500";
+          } else {
+            dot.className = "w-2.5 h-2.5 rounded-full transition-all duration-300 bg-neutral-700 hover:bg-neutral-500";
+          }
+        }
+      });
+
+      const titleColor = currentTheme === 'dark' ? 'text-white' : 'text-neutral-900';
+      const textColor = currentTheme === 'dark' ? 'text-neutral-300' : 'text-neutral-700';
+      const cardBg = currentTheme === 'dark' ? 'bg-neutral-900/60' : 'bg-white shadow-xl';
+
+      target.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center fade-in-slide">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="text-xs font-bold tracking-[0.4em] uppercase text-gold-500 block">${slide.header}</span>
+            <h3 class="font-serif text-5xl md:text-6xl font-bold leading-tight ${titleColor}">${slide.banner}</h3>
+            <p class="text-lg md:text-xl font-light ${textColor} leading-relaxed">${slide.tagline}</p>
+            
+            <div class="flex flex-wrap gap-3 pt-4">
+              ${slide.highlights.map(h => `
+                <div class="flex items-center gap-2 px-4 py-2 rounded-full border border-gold-500/20 bg-gold-500/5 text-gold-500 text-xs font-semibold">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold-500"></span> ${h}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="w-80 h-96 rounded-[2.5rem] border border-gold-500/20 p-8 flex flex-col justify-between text-center relative overflow-hidden transform hover:scale-105 transition-all duration-300 ${cardBg}">
+              <div class="absolute -top-12 -left-12 w-40 h-40 bg-gold-500/5 rounded-full blur-2xl"></div>
+              
+              <div>
+                <i data-lucide="sparkle" class="w-10 h-10 text-gold-400 mx-auto mb-6 opacity-80"></i>
+                <p class="text-[11px] uppercase tracking-[0.3em] text-neutral-400 font-bold mb-2">DFW AVERAGE RATE</p>
+                <div class="font-serif text-6xl font-bold text-gold-400 mb-2">${slide.price}</div>
+                <p class="text-sm text-neutral-500 font-semibold flex items-center justify-center gap-2">
+                  <i data-lucide="clock" class="w-4 h-4 text-gold-500"></i> ${slide.duration} Session
+                </p>
+              </div>
+
+              <div>
+                <p class="text-xs text-neutral-400 italic mb-1">Guaranteed High End Actives</p>
+                <p class="text-[10px] uppercase tracking-wider text-gold-500 font-bold">No Hidden Upcharges</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
